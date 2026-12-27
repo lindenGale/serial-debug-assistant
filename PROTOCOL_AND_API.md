@@ -55,17 +55,14 @@
 │   ├── device_panel.py              MCU 闭环控制（LED 4模式/采样率/PING）+ 4通道实时数字仪表 + 虚拟MCU故障注入
 │   ├── terminal_panel.py            RX 接收区（UTF-8/GBK/HEX无损切换、毫秒时间戳、暂停、导出）+ TX 发送区（定时/预设/HEX校验）
 │   └── main_window.py               主窗体拼装、after() 批处理轮询、波特率异常告警横幅、快捷键与关闭清理
-├── sim_and_tests/                   [sim-test] 零硬件仿真、自动化压测与下位机参考代码
-│   ├── __init__.py
-│   ├── virtual_mcu.py               VirtualMCUTransport(BaseTransport) 虚拟单片机闭环仿真器
-│   ├── auto_test.py                 自动化功能验证 + 高频压力测试 + 5大避坑验证脚本
-│   └── firmware_ref/
-│       ├── ch32_uart_demo.c         CH32V307/CH32V203 完整 C 语言串口闭环通信示例固件
-│       └── fpga_riscv_uart_spec.md  Artix-7 RISC-V 软核 UART 硬件寄存器与通信协议对接文档
-└── docs/                            
-    ├── README_使用说明.md
-    ├── 设计报告与实验数据记录表.md
-    └── 项目复盘与避坑记录.md
+└──  sim_and_tests/                   [sim-test] 零硬件仿真、自动化压测与下位机参考代码
+    ├── __init__.py
+    ├── virtual_mcu.py               VirtualMCUTransport(BaseTransport) 虚拟单片机闭环仿真器
+    ├── auto_test.py                 自动化功能验证 + 高频压力测试 + 5大避坑验证脚本
+    └── firmware_ref/
+        ├── ch32_uart_demo.c         CH32V307/CH32V203 完整 C 语言串口闭环通信示例固件
+        └── fpga_riscv_uart_spec.md  Artix-7 RISC-V 软核 UART 硬件寄存器与通信协议对接文档
+
     
 ```
 
@@ -214,7 +211,7 @@ uint8_t crc8_smbus(const uint8_t *data, uint16_t len) {
 
 ## 4. 5 大官方避坑防护架构设计
 
-| 官方避坑点 | 负责模块 | 冻结实现机制 |
+| 避坑点 | 负责模块 | 冻结实现机制 |
 |---|---|---|
 | **坑 1: 串口被占用/权限不足/热拔插崩溃** | `core/serial_manager.py` + `ui/main_window.py` | 捕获 `SerialTimeoutException`/`SerialException`/`PermissionError`/`OSError`，映射为结构化 `SerialOperationError(kind, port, message_zh, suggestion_zh)`；其中 `WRITE_TIMEOUT` 仅报错不误关串口，读线程热拔插断线自动收尾并清空 `current_config`、发射 `ERROR`+`DISCONNECTED` 事件，UI 弹窗/状态栏友好提示并支持一键刷新重连，绝不闪退。 |
 | **坑 2: 波特率不匹配导致满屏乱码** | `core/codec.py` (`BaudMismatchDetector`) + `core/serial_manager.py` + `ui/main_window.py` | 滑动窗口监测（`window_bytes=256`, `min_bytes=32`, 冷却 `3.0s`）：文本流 `\ufffd` 占比 ≥ 25% 或非打印控制字节占比 ≥ 35%（且无有效帧），或二进制流连续 `sync_errors >= 16` 且 0 有效帧时，发射 `EventKind.BAUD_WARNING`，UI 顶部弹出可关闭琥珀色告警条并给出常用波特率排查建议（9600/115200/921600）。 |
