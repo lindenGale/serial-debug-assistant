@@ -2,7 +2,7 @@
 ---
 ## 1. 项目简介
 
-在单片机（CH32 / STM32）、**Espressif ESP32 全系列 / ESP8266（含 WROOM、S2、S3、C2/C3/C5/C6/C61、H2、P4 与 ESP-12F）** 与 FPGA（如自研 Artix-7 RISC-V 软核）开发调试中，串口（UART）是最直接、最可靠的“人机对话窗口”。本项目基于 **Python 3.15 + 原生 Tkinter/ttk（Anthropic / Claude 品牌双主题：暖象牙浅色 `#F0EEE6`/`#FAF9F5` + 暖石板深色 `#141413`/`#1F1E1D`，支持 Windows 系统深色模式实时自动跟随与手动热切换）+ 100% 无衬线字体体系（`Noto Sans SC Medium` / `Noto Sans SC` / `Poppins Medium`）+ 启用 Windows Per-Monitor V2 高分屏感知，启动时按当前屏幕 DPI（100%~250%）自适应缩放 + 自绘高帧率 `Canvas` 示波器 + Pillow 离屏渲染 + pySerial**，从零打造了一款无需编译任何 C++ 扩展、**零编译即装即用（窗口冷/暖初始化约 `0.5~1.2s`）**、且自带 **内置虚拟单片机 (`VIRTUAL-MCU`)** 的串口调试助手上位机。
+在单片机（CH32 / STM32）、**Espressif ESP32 全系列 / ESP8266（含 WROOM、S2、S3、C2/C3/C5/C6/C61、H2、P4 与 ESP-12F）** 与 FPGA（如自研 Artix-7 RISC-V 软核）开发调试中，串口（UART）是最直接、最可靠的“人机对话窗口”。本项目基于 **Python 3.15 + 原生 Tkinter/ttk（双主题：暖象牙浅色 `#F0EEE6`/`#FAF9F5` + 暖石板深色 `#141413`/`#1F1E1D`，支持 Windows 系统深色模式实时自动跟随与手动热切换）+ 100% 无衬线字体体系（`Noto Sans SC Medium` / `Noto Sans SC` / `Poppins Medium`）+ 启用 Windows Per-Monitor V2 高分屏感知，启动时按当前屏幕 DPI（100%~250%）自适应缩放 + 自绘高帧率 `Canvas` 示波器 + Pillow 离屏渲染 + pySerial**，从零打造了一款无需编译任何 C++ 扩展、**零编译即装即用（窗口冷/暖初始化约 `0.5~1.2s`）**、且自带 **内置虚拟单片机 (`VIRTUAL-MCU`)** 的串口调试助手上位机。
 
 无论你手边**有没有实物单片机或 USB 转 TTL 模块**，都可以一键连接内置虚拟单片机，完整体验 **LED 闭环控制、PING 延迟测速、4 通道实时波形绘图、归一化同屏对比、CRC 错帧/丢包/波特率失配故障注入、日志与波形 CSV 导出及倍速拖拽回放**；当你拿到 CH32、ESP32 全系列 / ESP-12F 开发板或写出自己的 Artix-7 RISC-V FPGA UART 外设后，无需修改上位机一行代码即可直接对接实测。
 
