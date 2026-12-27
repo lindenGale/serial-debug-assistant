@@ -1,4 +1,4 @@
-# L1-PC-024《串口调试助手上位机》架构冻结与接口契约 (`PROTOCOL_AND_API.md`)
+# 串口调试助手上位机 架构冻结与接口契约 (`PROTOCOL_AND_API.md`)
 
 > **文档状态**: FROZEN (v1.0) — 由 `architect` 基于真机环境实测冻结。  
 > **适用范围**: `core-dev`、`ui-dev`、`sim-test`、`docs-writer` 四名并行协作成员必须严格遵循本文档的目录归属、二进制/CSV 协议字节序、CRC-8 算法、数据模型及 Python 模块签名，禁止擅自修改跨模块接口。
@@ -8,8 +8,6 @@
 ## 1. 环境实测结果与技术栈决策
 
 ### 1.1 本机环境实测记录（2026-11-21 实测）
-
-所有探测命令均使用指定解释器 `C:\Users\ThinkBook\AppData\Local\Programs\Python\Python315\python.exe` 执行（注意：严禁直接调用裸命令 `python`，避免命中 WindowsApps 存根）：
 
 | 探测项 | 实测结果 | 说明 |
 |---|---|---|
@@ -36,7 +34,7 @@
 ## 2. 目录结构与文件归属矩阵（并行零冲突边界）
 
 ```text
-L1-PC-024_串口调试助手上位机/
+串口调试助手上位机/
 ├── PROTOCOL_AND_API.md              [architect] 冻结架构、协议与API契约（本文档）
 ├── requirements.txt                 [architect] 最小依赖清单
 ├── README.md                        [docs-writer] 项目总览入口
@@ -64,7 +62,7 @@ L1-PC-024_串口调试助手上位机/
 │   └── firmware_ref/
 │       ├── ch32_uart_demo.c         CH32V307/CH32V203 完整 C 语言串口闭环通信示例固件
 │       └── fpga_riscv_uart_spec.md  Artix-7 RISC-V 软核 UART 硬件寄存器与通信协议对接文档
-└── docs/                            [docs-writer] 完整工程与答辩文档
+└── docs/                            
     ├── README_使用说明.md
     ├── 设计报告与实验数据记录表.md
     └── 项目复盘与避坑记录.md
@@ -797,22 +795,3 @@ class WaveformCanvas(ttk.Frame):
 ```
 
 ---
-
-## 6. 交付与联调验收清单（各成员自检基线）
-
-- **`core-dev`**:
-  - `core/` 全部 6 文件无任何对 `ui` 或 `sim_and_tests` 的导入。
-  - 所有 6 个协议黄金向量通过编码/解码往返断言，`crc8_smbus(b"123456789") == 0xF4`。
-  - `ProtocolParser` 通过 1 字节拆包、100 帧粘包、单字节 CRC 篡改、序列号跳变丢帧率、AUTO 混流 CSV 测试。
-  - `SerialManager`、`BaudMismatchDetector`、`IncrementalTextDecoder`、`WaveformPlayback` 全部按契约签名实现。
-- **`ui-dev`**:
-  - `app.py` 正常启动，默认端口列表首位可见 `VIRTUAL-MCU`，零硬件可直接一键连接看到 4 通道实时波形与 LED 闭环控制。
-  - 完整覆盖 6 项必做 + 4 项进阶功能 + 5 大避坑防护可视化反馈。
-  - `export_png()` 使用 Pillow 离屏绘制（不依赖 `ImageGrab` 截屏），支持中文图例且永不黑屏。
-  - `启动上位机.bat` 正确探测 Python 3.15 解释器并启动 `app.py`。
-- **`sim-test`**:
-  - `VirtualMCUTransport` 完整响应 `CMD_LED_CTRL`/`CMD_PING`/`CMD_SET_RATE`，支持 Binary/CSV/Mixed 模式与故障注入。
-  - `auto_test.py` 可用 `C:\Users\ThinkBook\AppData\Local\Programs\Python\Python315\python.exe -m sim_and_tests.auto_test` 一键运行，输出真实可复现的吞吐率、RTT 延迟、Canvas 渲染 FPS、丢帧率、CRC 错帧注入与 5 大避坑实测数据。
-  - `ch32_uart_demo.c` 与 `fpga_riscv_uart_spec.md` 与本文档第 3 节字节序、CRC-8 多项式 `0x07`、帧类型 ID 100% 一致。
-- **`docs-writer`**:
-  - 文档中的协议字节示例、测试向量、模块结构、实测数据表格全部对齐本文档与 `auto_test.py` 真实运行输出，无虚构数据。
