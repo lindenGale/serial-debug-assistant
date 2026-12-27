@@ -21,7 +21,6 @@
   - **一键「ESP 复位运行」与「进下载模式」**，支持 `自动识别` / `经典串口桥 (DTR/RTS)` / `原生 USB-Serial/JTAG`（含 Windows `usbser.sys` CDC 刷新与重枚举容错）；
   - **ESP-IDF ANSI 彩色日志**终端无损着色渲染（含复合/扩展 SGR、非颜色 CSI/OSC 剥离，TXT/CSV 导出自动纯净去转义符且不误判为乱码），实时识别 ROM 启动芯片型号、`Waiting for Download`、Brownout 欠压、Guru Meditation Panic 与 WDT 复位。
 - [x] **实时多通道曲线绘制**：支持暂停/继续、左右平移回看（10,000 点缓冲）、自动 Y 轴缩放 / 手动 Y 轴范围、多量纲 **0~100% 归一化同屏对比**、窗口点数切换、流式直写 CSV 录制、清空曲线、**Pillow 离屏高质量 PNG 截图导出**（含中文图例与坐标网格，永不黑屏）。
-- [x] **全套工程与答辩文档**：[README.md](README.md)、[PROTOCOL_AND_API.md](PROTOCOL_AND_API.md)、[项目交接文档.md](项目交接文档.md) 与自动化实测报告 [test_report.md](sim_and_tests/test_report.md)。
 
 - [x] **抗干扰二进制通信协议 + CSV 混流解析**：采用 `0xAA 0x55` 帧头 + `frame_type` + `length` + 小端序 `payload` + `CRC-8/SMBUS (Poly=0x07)` + `0x0D 0x0A` 帧尾，支持粘包/断包状态机恢复、兼容 `printf` 裸 CSV 与 `CH:`/`DATA:` 文本行，界面实时统计**有效帧数、CRC 错帧数与基于 `uint16` 序列号的精确丢帧率**。
 - [x] **4 通道独立示波器**：温度（℃）、电压（V）、转速（RPM）、自定义 CH4 四路 Anthropic 品牌配色（Clay `#D97757` / Sky `#6A9BCC` / Olive `#788C5D` / Fig `#C46686`）绘制，支持单通道勾选显隐、实时数字图例与帧率（FPS）监测。
@@ -35,7 +34,7 @@
 - [x] **防坑 4（UTF-8/GBK 跨包拆字乱码）**：`IncrementalTextDecoder` 跨分包有状态解码 + 基于 `LogRecord.raw_bytes` 全量无损切换编码（含 `export_logs_csv` 跨包汉字零 `\ufffd`）。
 - [x] **防坑 5（HEX/文本混淆与非法发送）**：`LogRecord.raw_bytes` 单一数据源无损互转 + `validate_hex_string()` 严格正则拦截错误输入。
 
-### 自动化验收与压力实测亮点（[`sim_and_tests/test_report.md`](sim_and_tests/test_report.md)，`2026-11-24 18:22:46` 模拟回归）
+### 自动化验收与压力实测（[`sim_and_tests/test_report.md`](sim_and_tests/test_report.md)，`2026-11-24 18:22:46` 模拟回归）
 - **用例通过率**：**`28 / 28 PASS`**（`0 FAIL / 0 SKIP`，总耗时 `14,199.0 ms` / `14.20 s`，`0` 线程泄漏，`0` 临时文件残留）
 - **协议极限解析**：**`395,571.2 帧/s`**（`9,657.5 KiB/s`，`1 KiB = 1024 B`，达到 `921600 bps` 物理串口理论极限 `92.16 KB/s = 90.0 KiB/s` 的 **107.3 倍**），6/6 黄金向量、1B 断包、100 帧粘包、`>64 KB`（`100,000 B` / `4,000` 帧）单次喂入及 `DATA_TEXT_LOG` 含 CSV 断包 0 误差
 - **端到端高频吞吐**：`1000 Hz` 虚拟 MCU 持续 `5,001` 帧（`5.00 s`）实测 **`999.8 帧/s`**（`24.42 KiB/s`），丢帧率 **`0.0%`**；有界队列(`16`)满载非阻塞丢弃 `187` 条低优事件且高优事件队首严格 FIFO 保序，`close()` 仅 **`0.33 ms`**
@@ -68,7 +67,7 @@
 ## 4. 项目目录与文档导航
 
 ```text
-L1-PC-024_串口调试助手上位机/
+串口调试助手上位机/
 ├── README.md                              ← 你在这里：项目总览与极速入口
 ├── 项目交接文档.md                        ← 架构约束、模块清单、关键设计备忘与接手指南
 ├── PROTOCOL_AND_API.md                    ← 冻结技术选型、帧协议、6组黄金向量与模块API契约
@@ -77,7 +76,6 @@ L1-PC-024_串口调试助手上位机/
 ├── 启动上位机.bat                         ← Windows 一键启动脚本
 ├── core/                                  ← 核心引擎（模型/编解码/ESP32支持/协议/多线程串口/录制回放/配置）
 ├── ui/                                    ← 图形界面（主题/4通道Canvas示波器/控制/设备/终端/主窗体）
-├── docs/                                  ← 使用说明、设计报告与实验数据、复盘避坑、答辩导读
 └── sim_and_tests/                         ← 虚拟单片机、自动化压测脚本（T01~T28）、CH32与FPGA固件参考
 
 ```
