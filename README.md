@@ -1,4 +1,4 @@
-# L1-PC-024《串口调试助手上位机》
+# 串口调试助手上位机
 
 
 ---
@@ -12,7 +12,6 @@
 
 ## 2. 全功能清单
 
-### 必做基础功能
 - [x] **主界面与串口管理**：自动扫描/刷新本机物理 COM 口与虚拟端口（`VIRTUAL-MCU` 置顶）、波特率预设（含 `74880` / `9600 ~ 921600` / `1500000` / `2000000`）与自定义输入、数据位/校验位/停止位配置、`RTS/CTS` 与三态 `DTR/RTS`（默认 `None` 不误触复位）、一键打开/关闭、热拔插自动重连、红绿灰状态指示灯、TX/RX 字节统计。
 - [x] **数据接收与无损保存**：支持 **文本（UTF-8 / GBK 无损切换）** 与 **HEX** 显示模式、每条数据毫秒级时间戳（如 `14:23:05.128`）、清空接收区、暂停自动滚屏（视口严格冻结）、双层有界缓存架构（`5,200` 行 UI 视口环 + `100,000` 条 / `32 MB` `raw_bytes` 无损会话缓存）、`Ctrl+F` 全缓存搜索（`150 ms` 输入防抖）与方向过滤（`全部 / 仅RX / 仅TX`）、一键原子导出 `.txt` 与 Excel 兼容 `.csv`（UTF-8-SIG + CSV 公式注入防护）。
 - [x] **数据发送与定时校验**：支持手动发送、可调间隔（ms）定时循环发送、文本/HEX 发送切换、可选自动追加 `\r\n`、**严格正则 HEX 校验（拦截奇数位/非法字符并给出中文定位提示）**、快捷指令预设栏（含自定义持久化槽位与 `ESP-AT` 快捷指令下拉菜单）。
@@ -24,7 +23,6 @@
 - [x] **实时多通道曲线绘制**：支持暂停/继续、左右平移回看（10,000 点缓冲）、自动 Y 轴缩放 / 手动 Y 轴范围、多量纲 **0~100% 归一化同屏对比**、窗口点数切换、流式直写 CSV 录制、清空曲线、**Pillow 离屏高质量 PNG 截图导出**（含中文图例与坐标网格，永不黑屏）。
 - [x] **全套工程与答辩文档**：[README.md](README.md)、[PROTOCOL_AND_API.md](PROTOCOL_AND_API.md)、[项目交接文档.md](项目交接文档.md) 与自动化实测报告 [test_report.md](sim_and_tests/test_report.md)。
 
-### 进阶加分功能
 - [x] **抗干扰二进制通信协议 + CSV 混流解析**：采用 `0xAA 0x55` 帧头 + `frame_type` + `length` + 小端序 `payload` + `CRC-8/SMBUS (Poly=0x07)` + `0x0D 0x0A` 帧尾，支持粘包/断包状态机恢复、兼容 `printf` 裸 CSV 与 `CH:`/`DATA:` 文本行，界面实时统计**有效帧数、CRC 错帧数与基于 `uint16` 序列号的精确丢帧率**。
 - [x] **4 通道独立示波器**：温度（℃）、电压（V）、转速（RPM）、自定义 CH4 四路 Anthropic 品牌配色（Clay `#D97757` / Sky `#6A9BCC` / Olive `#788C5D` / Fig `#C46686`）绘制，支持单通道勾选显隐、实时数字图例与帧率（FPS）监测。
 - [x] **波形录制与倍速回放**：支持将采集波形保存为带元数据头的 `.csv`，重新加载后支持 **播放/暂停、`0.25x ~ 4.0x` 倍速调节、进度条双向拖拽** 复盘历史曲线。
@@ -65,20 +63,6 @@
    # 运行自动化验收与压力测试脚本
    py -3 -m sim_and_tests.auto_test            # 或 python -m sim_and_tests.auto_test
    ```
-
-### 本机验证环境路径（开发验收机专用）
-> **提示**：部分 Windows 机器中裸命令 `python` 可能默认指向微软应用商店空壳存根（WindowsApps stub）。若遇到该情况，请优先双击 `启动上位机.bat`，或在终端显式指定本机已验证解释器完整路径：
-```powershell
-# 安装依赖
-C:\Users\ThinkBook\AppData\Local\Programs\Python\Python315\python.exe -m pip install -r requirements.txt
-
-# 启动上位机图形界面
-C:\Users\ThinkBook\AppData\Local\Programs\Python\Python315\python.exe app.py
-
-# 运行 28 项自动化验收与压力测试脚本
-C:\Users\ThinkBook\AppData\Local\Programs\Python\Python315\python.exe -m sim_and_tests.auto_test
-```
-
 ---
 
 ## 4. 项目目录与文档导航
@@ -98,5 +82,5 @@ L1-PC-024_串口调试助手上位机/
 
 ```
 
-> 配套学习与答辩文档：[使用说明](docs/README_使用说明.md) · [设计报告与实验数据记录表](docs/设计报告与实验数据记录表.md) · [项目复盘与避坑记录](docs/项目复盘与避坑记录.md) · [大一萌新答辩导读](docs/大一萌新答辩导读.md)
+
 
