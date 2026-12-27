@@ -1,12 +1,11 @@
 # Artix-7 RISC-V 软核 FPGA UART 对接参考规范 (`fpga_riscv_uart_spec.md`)
 
-> **适用目标**：帮助大一同学在后续电赛/数电课程中，将自己在 Xilinx Artix-7（如 XC7A35T / XC7A100T）上搭建的 **RISC-V 软核** 或 **纯 Verilog 硬件模块** 无缝接入本上位机（**上位机无需修改一行代码**，即插即用实现 4 通道波形绘制、CRC 校验与闭环控制）。
 
 ---
 
 ## 1. 硬件电气连接与 XDC 约束注意事项
 
-1. **电平安全（极重要！）**：Artix-7 I/O Bank 常用 **`LVCMOS33` (3.3V)** 电平。外接 CH340 / CP2102 / FT232 等 USB 转 TTL 模块时，务必确认跳线帽拨在 **3.3V** 档位，**严禁将 5V TX 直接连入 FPGA 引脚**，否则可能永久烧毁 Bank I/O！
+1. **电平安全**：Artix-7 I/O Bank 常用 **`LVCMOS33` (3.3V)** 电平。外接 CH340 / CP2102 / FT232 等 USB 转 TTL 模块时，务必确认跳线帽拨在 **3.3V** 档位，**严禁将 5V TX 直接连入 FPGA 引脚**，否则可能永久烧毁 Bank I/O！
 2. **交叉接线与共地**：
    - `FPGA_UART_TX` $\leftrightarrow$ `USB-TTL RXD`
    - `FPGA_UART_RX` $\leftrightarrow$ `USB-TTL TXD`
